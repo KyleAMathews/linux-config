@@ -47,7 +47,38 @@ Use this path automatically when a Markdown document contains a table likely to 
 
 If a table still cannot break because another wrapper is present, Typst's documented fallback is to make figure blocks breakable with `#show figure: set block(breakable: true)`. Prefer `typst:no-figure` for ordinary uncaptained Markdown tables.
 
-For wide tables, pagination and width are separate problems. After fixing page breaking, reduce the column count, combine tightly related numeric columns, or use a landscape page. Never shrink text until it is technically present but difficult to read.
+For wide tables, pagination and width are separate problems. The `typst:no-figure` filter fixes vertical page breaking; it does not create more horizontal room. For a prose-heavy table with several columns, **landscape is often the best first width fix** because it preserves the table structure and readable type better than aggressive font shrinking.
+
+Use the bare-table filter and a small Typst landscape wrapper together:
+
+```bash
+pdfize_tmp=$(mktemp -d)
+skill_dir=${CLAUDE_SKILL_DIR:-$HOME/.agents/skills/pdfize}
+
+pandoc "<input>.md" \
+  -t typst \
+  -o "$pdfize_tmp/content.typ" \
+  --lua-filter="$skill_dir/scripts/typst-tables.lua"
+
+cat > "$pdfize_tmp/landscape.typ" <<'EOF'
+#set page(
+  paper: "us-letter",
+  flipped: true,
+  margin: (x: 0.55in, y: 0.55in),
+  numbering: "1",
+)
+#set text(size: 9.5pt)
+#let horizontalrule = line(start: (25%, 0%), end: (75%, 0%))
+#include "content.typ"
+EOF
+
+typst compile "$pdfize_tmp/landscape.typ" "<output.pdf>"
+open "<output.pdf>"
+```
+
+The page and type settings are starting points, not fixed requirements. Prefer landscape before making body text smaller than is comfortable to read.
+
+Pandoc may still assign almost no width to a short identifier column such as `ID`, `Code`, or `Part`. If that text overlaps the next column, give it an explicit minimum width or combine the identifier and label into one column. Landscape solves total-width pressure; it does not repair a bad column-width allocation. Re-render the first table and at least one later page before delivery.
 
 Research basis:
 
@@ -58,18 +89,19 @@ Research basis:
 
 Use `--font <name>` to change the typeface. Default is the system default (usually New Computer Modern).
 
-| Flag Value | Font | Character |
-|------------|------|-----------|
-| `libertinus` | Libertinus Serif | Open-source, professional, book-quality |
-| `source` | Source Serif 4 | Adobe, clean and modern |
-| `charter` | Charter | Matthew Carter, excellent screen/print |
-| `palatino` | Palatino | Classic humanist, very readable |
-| `baskerville` | Baskerville | Elegant transitional serif |
-| `caslon` | Big Caslon | Stately, old-style |
-| `georgia` | Georgia | Designed for screen, holds up in print |
-| `pt` | PT Serif | ParaType, good for long-form |
+| Flag Value    | Font             | Character                               |
+| ------------- | ---------------- | --------------------------------------- |
+| `libertinus`  | Libertinus Serif | Open-source, professional, book-quality |
+| `source`      | Source Serif 4   | Adobe, clean and modern                 |
+| `charter`     | Charter          | Matthew Carter, excellent screen/print  |
+| `palatino`    | Palatino         | Classic humanist, very readable         |
+| `baskerville` | Baskerville      | Elegant transitional serif              |
+| `caslon`      | Big Caslon       | Stately, old-style                      |
+| `georgia`     | Georgia          | Designed for screen, holds up in print  |
+| `pt`          | PT Serif         | ParaType, good for long-form            |
 
 Examples:
+
 - `/pdfize docs/essay.md --font palatino`
 - `/pdfize docs/essay.md --font charter`
 
@@ -105,11 +137,13 @@ When no font is specified, prefer using their shell function so local behavior s
 Pandoc's `-V papersize` only accepts named sizes (a4, a6, us-letter, etc.) and keeps default large margins — not suitable for mobile. For mobile-friendly PDFs, bypass pandoc and compile Typst directly:
 
 1. Convert Markdown to Typst:
+
    ```bash
    pandoc "<input>.md" -t typst -o /tmp/content.typ
    ```
 
 2. Create a prefix with mobile page settings:
+
    ```bash
    cat > /tmp/mobile-prefix.typ << 'EOF'
    #set page(width: 4in, height: 7in, margin: (x: 0.3in, y: 0.4in))

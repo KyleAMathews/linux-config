@@ -1,0 +1,4 @@
+interface:
+  display_name: "SolidCraft in the Foreground"
+  short_description: "Build live in the SolidCraft desktop window"
+  default_prompt: "Use $solidcraft-foreground to build this in SolidCraft so I can watch each stage."

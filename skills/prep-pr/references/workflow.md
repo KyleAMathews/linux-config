@@ -109,7 +109,9 @@ After evaluation, present a summary of the surviving findings to the user:
 - Which reviewers ran, and which findings each family found alone
 - Review findings and any concerns
 
-Then walk through each suggestion **one at a time**, presenting:
+Report enforcement gaps as completed work, with their RED and GREEN results; do not ask about them. Present law changes in evaluate-review's decision format and wait for a decision on each.
+
+Then walk through each remaining non-behavioral suggestion **one at a time**, presenting:
 - The suggestion title, priority/criticality rating, and a brief explanation
 - Your assessment of the trade-off (is it worth doing? redundant? high effort vs low value?)
 - Ask: "Add it or skip?"
