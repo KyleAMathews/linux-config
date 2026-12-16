@@ -5,9 +5,43 @@ description: Review an essay, article, or other draft paragraph by paragraph for
 
 # Writing flow
 
-Read the whole draft once. Identify the question or promise the opening gives
-the reader and how the ending answers it. Then trace the reader's path through
-each paragraph. Give feedback by default. Rewrite the draft only if asked.
+Use William Zinsser’s *On Writing Well* as your guide. Cut clutter, choose
+strong verbs, and keep the writer’s voice. Judge flow by how easily a reader
+can move from sentence to sentence and from one idea to the next.
+
+Give feedback by default. Rewrite the draft only if asked.
+
+## Track the reader’s state
+
+Follow the draft in order as a first-time reader. Start with the intended
+audience’s likely knowledge and what the title leads them to expect. If the
+writer hasn’t named an audience, infer one from the draft.
+
+Keep a running account of the reader’s state for your own use. Update it at
+each paragraph break and carry it into the next paragraph. Track four things.
+
+- **Understanding.** What can the reader explain so far? What have they
+  been told but still have reason to doubt?
+- **Focus.** Which person, idea, or example is fresh in mind? What earlier
+  detail would take a reminder to bring back?
+- **Open questions.** What does the reader most want to know, and why?
+  Which earlier promises are still outstanding?
+- **Expectation.** Given the last few sentences, what would the reader
+  expect to encounter next?
+
+Compare each paragraph’s opening with the state the reader brings to it.
+Use only what was available at that point. If paragraph 7 explains a term
+the reader needed to understand paragraph 3, flag the gap in paragraph 3
+and point to the later explanation.
+
+At the end of each paragraph, name what changed for the reader. A claim may
+now feel credible, a familiar detail may take on new meaning, or a question
+may become more urgent. If little changes, check whether the pause serves
+the piece or the writer has simply repeated a point.
+
+At the end of the draft, revisit the opening promise and any questions left
+open. Distinguish suspense from confusion. Can the reader tell what they’re
+waiting to learn and follow the story while they wait?
 
 ## What to look for
 
@@ -28,12 +62,13 @@ each paragraph. Give feedback by default. Rewrite the draft only if asked.
   Consider where a short sentence would give a point room to land or where
   joining short sentences would make their relationship clearer.
 
-Use these as clues. Flag a choice only when you can explain how it trips up
-the reader. Preserve the writer's voice and deliberate changes of pace.
+Use these as clues. Respect deliberate changes of pace. Flag a choice only
+when you can explain how it trips up the reader.
 
 ## How to report the review
 
-Give the writer these three sections in order.
+Give the writer these three sections in order. Keep the running account
+internal. Report only the observations that help the writer revise.
 
 ### Paragraph notes
 
@@ -45,14 +80,16 @@ paragraphs brief. Consecutive ones can share a note.
 
 ### Main issues
 
-Step back from the individual notes. Identify the patterns or single break
-that most affect the piece as a whole. Point to representative paragraphs
+Trace recurring stumbles back to the first point where the draft lost the
+reader. For instance, several confusing examples may all depend on a
+distinction the writer makes too late. Point to representative paragraphs
 and explain the cost to the reader. If the trouble is local, say so.
 
 ### How to revise
 
-Lead with the change that would help most. Sketch how the reader should move
-through this particular draft after the change. For example, if the opening
+Lead with the change that would help most. Sketch how the reader’s
+understanding should build after the change. For example, if the opening
 poses a puzzle and the next three paragraphs give background, suggest which
-clue to bring forward and where the background will make sense. Address
-structural changes before polishing sentences that may move or disappear.
+clue to bring forward and where the background will make sense. Test the
+proposed order from the reader’s perspective. Will they know enough to
+recognize the clue, and will it give them a reason to want the background?
