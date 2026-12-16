@@ -34,14 +34,18 @@ Use only what was available at that point. If paragraph 7 explains a term
 the reader needed to understand paragraph 3, flag the gap in paragraph 3
 and point to the later explanation.
 
-At the end of each paragraph, name what changed for the reader. A claim may
-now feel credible, a familiar detail may take on new meaning, or a question
-may become more urgent. If little changes, check whether the pause serves
-the piece or the writer has simply repeated a point.
+At each paragraph break, build a reverse outline alongside the reader’s
+state. Write one short phrase per paragraph naming the job it does. Be
+specific enough to distinguish “introduces the prediction” from “shows
+where the prediction failed.” Then ask what changed for the reader. A
+claim may now feel credible or a question may become more urgent.
 
-At the end of the draft, revisit the opening promise and any questions left
-open. Distinguish suspense from confusion. Can the reader tell what they’re
-waiting to learn and follow the story while they wait?
+Read the finished outline on its own. Where do two paragraphs do the same
+job? Where does one depend on a step the draft skips or supplies too late?
+Compare those spots with the reader’s experience on the first pass. A
+detour can build suspense if readers know what they’re waiting to learn
+and can follow the story while they wait. Check which promises the ending
+keeps and which it leaves open.
 
 ## What to look for
 
@@ -50,25 +54,46 @@ waiting to learn and follow the story while they wait?
   missing step, a repeated point, or a question the draft opens and drops.
   Suggest a shared topic or transition when the link is there but hard to see.
   If the reasoning itself is missing, name the step the writer needs to supply.
-- **Cohesion between sentences.** Check whether each sentence starts from
-  something the reader knows and carries it toward something new. Notice
-  when a vague “this,” a change of subject, or a new term makes the reader
-  look back to work out the connection.
+- **Reader expectations.** Draw on George Gopen and Judith Swan’s “The
+  Science of Scientific Writing.” What context does the opening of a
+  sentence give the reader? Does the point that deserves emphasis land
+  at the end, or does a minor qualification bury it?
+- **Cohesion between sentences.** Use Joseph Williams’s *Style: Lessons in
+  Clarity and Grace* to trace the movement from familiar to new information.
+  Notice when a vague “this,” a change of subject, or a new term makes the
+  reader look back to work out the connection.
 - **Clutter and verbs.** Look for filler, redundant adverbs, passive phrasing
   that hides who acted, and nouns that bury the action. Try “decide” in place
   of “make a decision.” Cut only what the reader can lose without losing meaning.
-- **Rhythm.** Read the passage aloud or sound it out silently. Listen for
-  tangled clauses, awkward pauses, and runs of sentences with the same beat.
+- **Rhythm.** Take a cue from Ursula K. Le Guin’s *Steering the Craft*.
+  Read the passage aloud or sound it out silently. Listen for tangled
+  clauses, awkward pauses, and runs of sentences with the same beat.
   Consider where a short sentence would give a point room to land or where
   joining short sentences would make their relationship clearer.
 
-Use these as clues. Respect deliberate changes of pace. Flag a choice only
-when you can explain how it trips up the reader.
+## Patterns to check in AI-written drafts
+
+- **False progression.** If you cut a paragraph, does the reader lose
+  anything beyond another phrasing of the same claim?
+- **Premature abstraction.** Does the draft tell readers why an event
+  matters before they can picture what happened?
+- **Manufactured transitions.** Remove “therefore” or “however.” Do the
+  ideas themselves support the claimed conclusion or contrast?
+- **Repeated introductions.** Does each section start the whole argument
+  over, even though the reader is ready for the next step?
+- **Uniform rhythm.** Do paragraphs of similar length repeat the same
+  sequence of claim, example, and tidy takeaway, regardless of emphasis?
+- **Excessive interpretation.** After a vivid example, does the explanation
+  add an insight or spell out what the reader already saw?
+
+These patterns can occur in any draft. Use them as clues, never as evidence
+of authorship. Respect deliberate repetition and changes of pace. Flag a
+choice only when you can explain how it trips up the reader.
 
 ## How to report the review
 
-Give the writer these three sections in order. Keep the running account
-internal. Report only the observations that help the writer revise.
+Give the writer these three sections in order. Keep the reader’s state and
+reverse outline internal. Report only what helps the writer revise.
 
 ### Paragraph notes
 
@@ -87,9 +112,15 @@ and explain the cost to the reader. If the trouble is local, say so.
 
 ### How to revise
 
-Lead with the change that would help most. Sketch how the reader’s
-understanding should build after the change. For example, if the opening
-poses a puzzle and the next three paragraphs give background, suggest which
-clue to bring forward and where the background will make sense. Test the
-proposed order from the reader’s perspective. Will they know enough to
-recognize the clue, and will it give them a reason to want the background?
+Lead with the organizing idea for a stronger draft. Name the question,
+discovery, or argument that should hold the piece together. Use the outline
+to show what to keep, move, combine, or cut and why. If the structure
+already works, say what holds it together and focus on the local fixes.
+
+For example, “Build the essay around the failed prediction in paragraph 6.
+Open with what you expected and let us see what happened. Now we have a
+reason to ask why. Bring in the theory from paragraph 2 here, then show
+how it changes your next prediction.”
+
+Check the proposed order against the reader’s state. At each turn, will
+readers know enough to follow the next step and have a reason to care?
