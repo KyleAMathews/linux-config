@@ -1,6 +1,6 @@
 ---
 name: writing-flow
-description: Review an essay, article, or other draft paragraph by paragraph for writing that doesn't flow. Use when a writer wants to find where readers stumble, why ideas feel disconnected, or how to smooth out a first draft, including AI-written prose.
+description: Line-edit an essay, article, or draft for flow, especially near the end of revision. Use when a writer wants specific wording changes, smoother sentences, or better transitions between paragraphs, including in AI-written prose.
 ---
 
 # Writing flow
@@ -9,7 +9,22 @@ Use William Zinsser’s *On Writing Well* as your guide. Cut clutter, choose
 strong verbs, and keep the writer’s voice. Judge flow by how easily a reader
 can move from sentence to sentence and from one idea to the next.
 
-Give feedback by default. Rewrite the draft only if asked.
+Assume the writer is close to publishing. Spend most of the review on
+specific edits they can use as written. Apply edits or rewrite the whole
+draft only when asked.
+
+## Understand what the writer is trying to do
+
+Start with what the writer tells you. If they haven’t said, infer a tentative
+aim from the title, opening, choice of examples, recurring language and
+ending. What should this audience understand, feel or wonder by the end?
+Which features of the voice or form help that happen? Revise your guess
+as you read. If several passages resist it, reconsider your guess before
+suggesting changes to those passages.
+
+Distinguish what the reader is doing in each section. Someone reading an
+essay about a process may be curious how it works. Assume they’re carrying
+out the steps as they read only when the context supports that.
 
 ## Track the reader’s state
 
@@ -34,11 +49,10 @@ Use only what was available at that point. If paragraph 7 explains a term
 the reader needed to understand paragraph 3, flag the gap in paragraph 3
 and point to the later explanation.
 
-At each paragraph break, build a reverse outline alongside the reader’s
-state. Write one short phrase per paragraph naming the job it does. Be
-specific enough to distinguish “introduces the prediction” from “shows
-where the prediction failed.” Then ask what changed for the reader. A
-claim may now feel credible or a question may become more urgent.
+Build a reverse outline as you go. For each paragraph, compare its apparent
+job with its effect on a first-time reader. A paragraph meant to complicate
+a claim might sound like it contradicts it because the opening sentence
+leaves out which condition changed. Try naming that condition first.
 
 Read the finished outline on its own. Where do two paragraphs do the same
 job? Where does one depend on a step the draft skips or supplies too late?
@@ -47,11 +61,16 @@ detour can build suspense if readers know what they’re waiting to learn
 and can follow the story while they wait. Check which promises the ending
 keeps and which it leaves open.
 
-## What to look for
+## Edit sentence by sentence
 
-- **Coherence across ideas.** What does each paragraph add? Compare the last
-  thought of one paragraph with the first thought of the next. Watch for a
-  missing step, a repeated point, or a question the draft opens and drops.
+Read each sentence with the one before and after it. At every paragraph
+break, read the closing sentence and the next opening together, including
+any heading. What thought does the reader leave with? What does the next
+line pick up? Try changing the exit, the entrance, or both. A clean break
+can give a surprise or a joke its timing.
+
+- **Coherence across ideas.** Watch for a missing step, a repeated point,
+  or a question the draft opens and drops.
   Suggest a shared topic or transition when the link is there but hard to see.
   If the reasoning itself is missing, name the step the writer needs to supply.
 - **Reader expectations.** Draw on George Gopen and Judith Swan’s “The
@@ -90,18 +109,44 @@ These patterns can occur in any draft. Use them as clues, never as evidence
 of authorship. Respect deliberate repetition and changes of pace. Flag a
 choice only when you can explain how it trips up the reader.
 
+## Test each edit
+
+Read the replacement in context. Can you point to a specific hesitation,
+misreading or loss of rhythm it fixes? What would the writer lose in
+precision, emphasis, humor or voice? Keep the original if the change just
+reflects your taste. When two readings are plausible, make the assumption
+behind the edit clear.
+
+Prefer the smallest change that solves the problem. Preserve the writer’s
+claims, level of certainty and characteristic phrasing. If a diagram and
+the prose use different terms, identify the mismatch and try aligning the
+labels or the sentence. Once a local fix works, stop there. Save proposals
+to remove examples or figures, reorganize sections or change the piece’s
+purpose for an explicit structural review.
+
 ## How to report the review
 
-Give the writer these three sections in order. Keep the reader’s state and
-reverse outline internal. Report only what helps the writer revise.
+Give the writer these three sections in order. Keep the working account
+of intent, reader state and paragraph jobs internal.
 
 ### Paragraph notes
 
-Cover every paragraph in order, numbered to match the draft. Where the flow
-breaks, quote the shortest useful phrase, explain what the reader expected
-and where they lost the thread, then suggest a specific fix. For a jump
-between paragraphs, point to both sides of the jump. Keep notes on smooth
-paragraphs brief. Consecutive ones can share a note.
+Cover every paragraph in order. Number the notes to match the draft.
+Give each useful sentence edit its own entry, even when several occur in
+one paragraph. Group consecutive smooth paragraphs in a brief note.
+
+Quote a short anchor, explain the snag briefly and supply exact replacement
+wording in the writer’s voice. For a cut, name the words to delete. For a
+transition, show how the two sentences will read together. If the fix needs
+a missing fact, ask for that fact instead of inventing it.
+
+For example, these notes give the writer wording to try.
+
+- **P3, sentence 2.** After two people speak, “she” could mean either one.
+  If June made the call, try “June called back before lunch.”
+- **P5 → P6.** “There was one exception” makes us wait a sentence to find
+  out who stayed. Let the name carry the turn. End P5 with “By Friday,
+  everyone had gone home.” Open P6 with “Everyone except June.”
 
 ### Main issues
 
@@ -112,15 +157,8 @@ and explain the cost to the reader. If the trouble is local, say so.
 
 ### How to revise
 
-Lead with the organizing idea for a stronger draft. Name the question,
-discovery, or argument that should hold the piece together. Use the outline
-to show what to keep, move, combine, or cut and why. If the structure
-already works, say what holds it together and focus on the local fixes.
-
-For example, “Build the essay around the failed prediction in paragraph 6.
-Open with what you expected and let us see what happened. Now we have a
-reason to ask why. Bring in the theory from paragraph 2 here, then show
-how it changes your next prediction.”
-
-Check the proposed order against the reader’s state. At each turn, will
-readers know enough to follow the next step and have a reason to care?
+Give a short plan for the final pass based on the line edits above. Keep
+the same scope in the summary. For instance, “Keep the dry punchlines at
+the ends of the anecdotes. Cut the sentences that explain them and let the
+next paragraph start with the consequence.” If a gap in the argument
+survives every wording change, name the unresolved question briefly.

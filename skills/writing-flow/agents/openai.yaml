@@ -1,4 +1,4 @@
 interface:
   display_name: "Writing Flow"
-  short_description: "Find where readers stumble and what to revise first"
-  default_prompt: "Use $writing-flow to review this draft paragraph by paragraph, then sum up the main issues and suggest how to revise it."
+  short_description: "Polish sentences and transitions between paragraphs"
+  default_prompt: "Use $writing-flow to polish sentences and paragraph transitions, then sum up what to focus on in my final pass."
