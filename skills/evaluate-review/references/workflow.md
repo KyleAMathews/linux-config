@@ -30,8 +30,8 @@ valuable missing test or design question.
 Keep three judgments separate for every item:
 
 1. **Technical validity** — is the claim true on the reviewed or current commit?
-2. **PR action** — fix now, already fixed, defer, ask for a design decision, or
-   take no action?
+2. **PR action** — fix now, already fixed, blocked, needs a law decision, or
+   no action?
 3. **Durable value** — does the review expose a test idea, invariant, cleanup,
    documentation need, or future investigation worth preserving?
 
@@ -65,39 +65,29 @@ Use these dispositions; do not use a vague `skip`:
 - `refuted`, with evidence
 - `accepted-design`, only for behavior explicitly covered by an approved contract;
   cite the decision and preserve any separate coverage gap
-- `deferred`, only under the rare-exception requirements below
-- `design-decision`, with the exact ambiguity
+- `design-decision`, with the exact law question
 - `duplicate`, linked to the canonical item without losing unique details
 
-## Deferral is a rare exception
+## Fix everything in scope without asking
 
-Default to completing confirmed, authorized, in-scope repairs and their oracle
-coverage. A ledger disposition does not grant permission to postpone that work.
-Low severity, a green CI run, an existing follow-up note, implementation effort,
-or hypothetical compatibility concerns do not justify deferral by themselves.
+You have permission to fix every confirmed in-scope finding and its oracle
+coverage. Do not ask for approval of a fix, a plan, or an implementation
+choice, and do not stop between findings. Choose the fastest correct repair
+that passes the oracles. The user judges the result, not the process.
 
-Every proposed deferral must record all of the following:
+Do not defer. Low severity, a green CI run, an existing follow-up note, or
+implementation effort is not a reason to leave a confirmed finding open. If a
+real blocker stops a repair, such as missing access or an open law question,
+keep the item `confirmed-open`. Record the blocker, its evidence, and the
+remaining user-visible risk, and finish all unaffected work.
 
-- The exact unresolved law or work, with evidence of the blocker or scope limit.
-- Why completing it now is inappropriate or impossible, including why a narrower
-  repair or oracle improvement cannot resolve it within the authorized scope.
-- The remaining user-visible risk and whether the PR can safely proceed with it.
-- A durable destination, an accountable owner, and a concrete condition for
-  resuming the work. Do not invent an owner or treat a vague future task as one.
-- The user's explicit agreement to postpone authorized in-scope work. Existing
-  instructions can supply that agreement; a reporting category cannot.
+Do not edit only when the user asked for an evaluation without changes. Then
+list the repairs each confirmed item needs; they remain `confirmed-open`.
 
-Without that justification, keep the item `confirmed-open`; use
-`design-decision` when a real product choice prevents progress. Complete
-unaffected work. Ask for the missing decision, not renewed permission for
-routine fixes already authorized. An approved product limitation is
-`accepted-design`, not deferred implementation. In review-only work, identify
-needed repairs without expanding permission to edit; they remain open.
-
-## Bring only law changes to the user
+## Collect law questions; do not stop for them
 
 Classify every confirmed behavioral finding as an enforcement gap or a law
-change. Only law changes need the user.
+change. Only law changes need the user, and they do not block other work.
 
 **Enforcement gap: fix it, do not ask.** The accepted law is right, but the
 oracle failed to enforce it or production violates it. The cause is one of:
@@ -112,11 +102,11 @@ oracle failed to enforce it or production violates it. The cause is one of:
   behavior, or an earlier maintainer decision already states.
 
 Always improve the oracle so it shows the gap on unchanged production (RED),
-then repair production, then show GREEN and a hostile mutant. This is
-authorized work. Do not offer it as an option, and do not ask "add it or
-skip?" about it. Report it afterward as completed work.
+then repair production, then show GREEN and a hostile mutant. Do not offer
+it as an option, and do not ask "add it or skip?" about it. Report it
+afterward as completed work.
 
-**Law change: present it and wait for a decision.** The finding questions what
+**Law change: collect it for one decision list.** The finding questions what
 we promise. Each of these is a law change:
 
 - a proposed new law;
@@ -128,14 +118,14 @@ we promise. Each of these is a law change:
 - a rule that has no authority yet;
 - contract text that disagrees with an earlier decision.
 
-Present each law change with:
+Do not stop to ask about a law change. Finish all the work that does not
+depend on it, then present every law change together in the final report,
+each with:
 
 - the candidate law and its rival;
 - the evidence that raised it;
 - what each choice would change for users;
 - your recommendation.
-
-Proceed with the enforcement work that does not depend on the decision.
 
 A finding can contain both kinds. Split it: fix the enforcement part now, and
 present only the law question.
@@ -241,7 +231,7 @@ or introducing a model.
    A review repair is still an oracle edit. When the same law must hold in a
    controlled and a real environment, add a driver to the existing oracle
    rather than a separate test with its own expected results.
-   When changes are authorized, extend the primary oracle's
+   Extend the primary oracle's
    model, grammar, driver or observations before changing production. If no
    oracle owns the law, create the smallest independent judgment that can enforce
    it; explain when a focused test is sufficient instead. Preserve useful
@@ -297,7 +287,7 @@ For a confirmed behavioral issue:
 
 1. Reproduce the failure and extend the relevant oracle under the law audit
    above. Run it before the production fix and record the exact RED result.
-2. If the user authorized changes, apply the simplest production change that
+2. Apply the simplest production change that
    enforces the law across its in-scope histories.
 3. Run the same oracle and relevant surrounding tests for GREEN.
 4. Test the proposed classifier or expected-failure gate against collateral
@@ -350,7 +340,7 @@ After fixes and before the final verdict:
    the final model, histories, driver, observation cuts and calibration.
    Identify any gap hidden by a passing final snapshot, excluded valid history,
    or documentation-only correction.
-6. Verify every deferral meets all rare-exception requirements. Preserve a
+6. Confirm that every `confirmed-open` item names its blocker. Preserve a
    durable destination for still-useful stale/refuted ideas as well.
 7. Report ledger totals by disposition and name every evidence or coverage gap.
    Distinguish an accounting-complete evaluation from completed implementation
@@ -358,7 +348,7 @@ After fixes and before the final verdict:
 
 The loss accounting is complete only when:
 
-`raw items = fixed + confirmed-open + already-fixed/stale + refuted + accepted-design + deferred + design-decision + duplicates`
+`raw items = fixed-now + confirmed-open + already-fixed + stale + refuted + accepted-design + design-decision + duplicate`
 
 ## PR readiness gate
 
@@ -367,7 +357,7 @@ about PR quality, completion, or merge readiness, give a separate verdict on
 the current head:
 
 - `ready`: no known reachable violation of an accepted, in-scope contract or
-  unresolved product decision needed for this PR; authorized repairs and their
+  unresolved product decision needed for this PR; in-scope repairs and their
   applicable oracle coverage are complete; required checks and intended
   integration have been verified. State the finite evidence and accepted limits.
 - `not ready`: a confirmed in-scope defect remains, or a product decision needed
@@ -386,13 +376,13 @@ review's covered commit from the current head. Where companion PRs are intended
 to work together and change the same behavior, verify their combined tree or
 state that integration remains unproven. Do not require exhaustive histories or
 a new third-party review for every nonsemantic edit. An approved, documented
-out-of-scope limit or fully justified deferral may coexist with readiness; a
+out-of-scope limit may coexist with readiness; a
 known reachable in-scope counterexample may not.
 
 ## Output format
 
 For a review involving an oracle or generated-history test, lead with the law
-changes that need a decision (see "Bring only law changes to the user"). Report
+changes that need a decision, as one list (see "Collect law questions"). Report
 enforcement gaps as work done or in progress, with their RED and GREEN results,
 not as questions. Then give the lossless item ledger and reviewer assessment. For a review without an oracle boundary, keep the item-led format
 and omit the law table when no behavioral law applies. Match detail to the
@@ -457,27 +447,21 @@ an incomplete proposed cure or an unproved downstream consequence.
 List only changes actually made and exact verification. Separate original RED,
 temporary mutant GREEN, repaired-branch GREEN, and real-provider evidence.
 
-### Refutations, accepted limits, and design decisions
+### Refutations, accepted limits, blockers, and design decisions
 
 State the tested path and preconditions for refutations, cite approved contracts
-for accepted designs, and preserve useful ideas. For each rare deferral, give
-the full justification, remaining risk, destination, owner, resumption condition,
-and user agreement. State the exact unresolved choice for a design decision.
+for accepted designs, and preserve useful ideas. For each blocked
+`confirmed-open` item, give the blocker, its evidence, and the remaining risk.
+State the exact unresolved choice for a design decision.
 
 ### Loss audit
 
 Report disposition totals, current commit, and every unresolved evidence or
 oracle-coverage gap. State separately whether the item accounting is complete
-and whether authorized implementation and oracle repair are complete.
+and whether in-scope implementation and oracle repair are complete.
 
 ### PR readiness
 
 When requested, give the readiness verdict above with its blocking defects,
 missing evidence, or verified scope. Keep it separate from review accounting
 and CI status.
-
----
-
-**Paste the external review below this line:**
-
-$ARGUMENTS
